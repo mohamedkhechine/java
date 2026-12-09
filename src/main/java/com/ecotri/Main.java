@@ -1,4 +1,4 @@
-package src;
+package com.ecotri;
 
 import javafx.application.Application;
 import javafx.scene.Scene;
@@ -8,8 +8,6 @@ import javafx.scene.web.WebEngine;
 import javafx.concurrent.Worker;
 import javafx.animation.PauseTransition;
 import javafx.util.Duration;
-
-import java.io.File;
 
 public class Main extends Application {
 
@@ -35,9 +33,8 @@ public class Main extends Application {
             if (state == Worker.State.SUCCEEDED) resizeMap(engine);
         });
 
-        File file = new File("resources/map.html");
-
-        engine.load(file.toURI().toString());
+        // loaded from the classpath, so it works from Maven and from a packaged jar
+        engine.load(Main.class.getResource("carte/map.html").toExternalForm());
 
         Scene scene = new Scene(webView, 1100, 750);
 

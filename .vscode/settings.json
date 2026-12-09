@@ -1,5 +1,3 @@
 {
-    "java.project.referencedLibraries": [
-        "C:\\Users\\hamou\\Downloads\\openjfx-27.0.1.1_windows-x64_bin-sdk\\javafx-sdk-27.0.1.1\\lib/*.jar"
-    ]
+    "java.configuration.updateBuildConfiguration": "automatic"
 }

@@ -2,6 +2,7 @@
 *.class
 out/
 bin/
+target/
 
 # secrets
 .env
