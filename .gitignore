@@ -1,0 +1,7 @@
+# compiled files
+*.class
+out/
+bin/
+
+# secrets
+.env

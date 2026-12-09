@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Carthage Map</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+
+    <style>
+        html, body, #map {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+        }
+        /* light background instead of grey while a tile is still loading */
+        .leaflet-container { background: #f2efe9; }
+        /* hide the hairline seams between tiles on scaled Windows displays */
+        .leaflet-tile { outline: 1px solid transparent; }
+    </style>
+</head>
+
+<body>
+
+<div id="map"></div>
+
+<script>
+    // JavaFX WebView renders CSS 3D transforms badly (tiles jump, flicker,
+    // leave gaps while dragging). This flag makes Leaflet use 2D positioning.
+    window.L_DISABLE_3D = true;
+</script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+
+    // Only Carthage + Sidi Bou Said: the map cannot leave this box,
+    // so far fewer tiles are ever downloaded.
+    var zone = L.latLngBounds([36.8400, 10.3050], [36.8800, 10.3600]);
+
+    var map = L.map('map', {
+        maxBounds: zone,
+        maxBoundsViscosity: 1.0,   // hard stop at the edges
+        minZoom: 14,               // no zooming out to the whole country
+        maxZoom: 18,
+        zoomControl: true,
+        preferCanvas: true,
+        zoomAnimation: false,
+        fadeAnimation: false,
+        markerZoomAnimation: false
+    }).fitBounds(zone);
+
+    var tiles = L.tileLayer(
+        'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+        {
+            maxZoom: 18,
+            bounds: zone,            // never request tiles outside the zone
+            updateWhenIdle: false,   // load tiles while dragging, not only after
+            updateWhenZooming: false,
+            keepBuffer: 8,           // keep more off-screen tiles ready
+            attribution: '&copy; OpenStreetMap contributors'
+        }
+    );
+
+    tiles.addTo(map);
+
+    tiles.on('tileerror', function(e) {
+        console.log("Tile loading error:", e);
+    });
+
+    var locations = [
+        {
+            name: "Carthage",
+            coords: [36.8530, 10.3230]
+        },
+        {
+            name: "Byrsa",
+            coords: [36.8525, 10.3220]
+        },
+        {
+            name: "Antonine Baths",
+            coords: [36.8560, 10.3330]
+        },
+        {
+            name: "Sidi Bou Said",
+            coords: [36.8705, 10.3472]
+        }
+    ];
+
+    locations.forEach(function(location) {
+        L.marker(location.coords)
+            .addTo(map)
+            .bindPopup(location.name);
+    });
+
+    // Called from Java whenever the window is resized
+    function resizeMap() {
+        map.invalidateSize(false);
+    }
+
+</script>
+
+</body>
+</html>
