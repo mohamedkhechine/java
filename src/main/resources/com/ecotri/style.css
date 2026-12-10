@@ -1,0 +1,387 @@
+/* Couleurs et formes reprises du projet Dalila : ivoire, encre chaude, vert forêt, cuivre */
+.root {
+    -canvas: #f6efe2;
+    -surface: #fdf7ea;
+    -subtle: #f6e8d0;
+    -ligne: #ecdcc0;
+    -encre: #2a221b;
+    -encre-douce: #66584a;
+    -encre-pale: #958676;
+    -foret: #1f4d3f;
+    -cuivre: #9c5426;
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 13px;
+    -fx-background-color: -canvas;
+}
+
+.label {
+    -fx-text-fill: -encre;
+}
+
+/* En-tête */
+.entete {
+    -fx-background-color: -surface;
+    -fx-padding: 0 16 0 16;
+    -fx-min-height: 56;
+    -fx-alignment: center-left;
+}
+
+.bande {
+    -fx-min-height: 4;
+    -fx-background-color: linear-gradient(to right, #2f6fa3 0%, #61afcd 15%, #44854f 30%, #f5ec83 45%, #fcdd7e 58%, #f4c172 70%, #e39d63 82%, #cb6b4f 100%);
+}
+
+.logo {
+    -fx-background-color: -foret;
+    -fx-background-radius: 18;
+    -fx-min-width: 36;
+    -fx-min-height: 36;
+    -fx-max-width: 36;
+    -fx-max-height: 36;
+}
+
+.logo-dessin {
+    -fx-fill: transparent;
+    -fx-stroke: #fdf7ea;
+    -fx-stroke-width: 2;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
+
+.nom-app {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.sous-titre {
+    -fx-font-size: 12px;
+    -fx-text-fill: -encre-douce;
+}
+
+.separateur {
+    -fx-background-color: -ligne;
+    -fx-min-width: 1;
+    -fx-max-width: 1;
+    -fx-min-height: 28;
+    -fx-max-height: 28;
+}
+
+.page {
+    -fx-font-weight: bold;
+}
+
+.pastille-demo {
+    -fx-background-color: #f6e9dd;
+    -fx-background-radius: 5;
+    -fx-border-color: #e6c3a6;
+    -fx-border-radius: 5;
+    -fx-padding: 6 12 6 12;
+    -fx-text-fill: -cuivre;
+    -fx-font-size: 12px;
+    -fx-graphic-text-gap: 8;
+}
+
+.pastille-admin {
+    -fx-background-color: #eef3ef;
+    -fx-background-radius: 5;
+    -fx-border-color: #dde7e0;
+    -fx-border-radius: 5;
+    -fx-padding: 6 12 6 12;
+    -fx-text-fill: -foret;
+    -fx-font-size: 12px;
+    -fx-graphic-text-gap: 8;
+}
+
+.point-statut {
+    -fx-background-color: -cuivre;
+    -fx-background-radius: 3;
+    -fx-min-width: 6;
+    -fx-min-height: 6;
+    -fx-max-width: 6;
+    -fx-max-height: 6;
+}
+
+.pastille-admin .point-statut {
+    -fx-background-color: #2d6655;
+}
+
+/* Boutons */
+.bouton-principal {
+    -fx-background-color: #2d6655;
+    -fx-background-radius: 5;
+    -fx-text-fill: #fdf7ea;
+    -fx-font-weight: bold;
+    -fx-padding: 8 16 8 16;
+    -fx-cursor: hand;
+}
+
+.bouton-principal:hover {
+    -fx-background-color: -foret;
+}
+
+.bouton-secondaire {
+    -fx-background-color: transparent;
+    -fx-background-radius: 5;
+    -fx-border-color: -ligne;
+    -fx-border-radius: 5;
+    -fx-text-fill: -encre;
+    -fx-padding: 6 12 6 12;
+    -fx-cursor: hand;
+}
+
+.bouton-secondaire:hover {
+    -fx-background-color: -subtle;
+}
+
+.message-ok {
+    -fx-text-fill: #276a43;
+    -fx-font-size: 12px;
+}
+
+.message-erreur {
+    -fx-text-fill: #a6432f;
+    -fx-font-size: 12px;
+}
+
+/* Fenêtre de connexion */
+.dialog-pane {
+    -fx-background-color: -surface;
+}
+
+.dialog-pane > .header-panel {
+    -fx-background-color: -subtle;
+    -fx-border-color: transparent transparent -ligne transparent;
+}
+
+.dialog-pane > .header-panel > .label {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.dialog-pane > .content {
+    -fx-padding: 16 16 4 16;
+}
+
+/* Panneau de gauche */
+.panneau {
+    -fx-background-color: -surface;
+    -fx-border-color: transparent -ligne transparent transparent;
+    -fx-min-width: 380;
+    -fx-max-width: 380;
+}
+
+.panneau-tete {
+    -fx-padding: 20 20 12 20;
+    -fx-spacing: 4;
+    -fx-background-color: linear-gradient(to bottom, rgba(252, 241, 220, 0.55), rgba(252, 241, 220, 0));
+}
+
+.titre {
+    -fx-font-size: 19px;
+    -fx-font-weight: bold;
+}
+
+.texte-discret {
+    -fx-text-fill: -encre-douce;
+}
+
+.champ {
+    -fx-background-color: #f9efdd;
+    -fx-background-radius: 5;
+    -fx-border-color: -ligne;
+    -fx-border-radius: 5;
+    -fx-min-height: 40;
+    -fx-padding: 0 12 0 12;
+    -fx-prompt-text-fill: -encre-pale;
+    -fx-text-fill: -encre;
+}
+
+.champ:focused {
+    -fx-border-color: #2d6655;
+}
+
+.filtre {
+    -fx-background-color: rgba(255, 255, 255, 0.55);
+    -fx-background-radius: 5;
+    -fx-border-color: -ligne;
+    -fx-border-radius: 5;
+}
+
+.filtre .list-cell {
+    -fx-text-fill: -encre;
+}
+
+.scroll-pane,
+.scroll-pane > .viewport {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.scroll-bar {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar > .thumb {
+    -fx-background-color: -ligne;
+    -fx-background-radius: 4;
+}
+
+.scroll-bar > .increment-button,
+.scroll-bar > .decrement-button {
+    -fx-padding: 0;
+}
+
+.scroll-bar > .increment-button > .increment-arrow,
+.scroll-bar > .decrement-button > .decrement-arrow {
+    -fx-shape: " ";
+    -fx-padding: 0;
+}
+
+.liste {
+    -fx-border-color: -ligne transparent transparent transparent;
+}
+
+.ligne {
+    -fx-padding: 12 20 12 20;
+    -fx-spacing: 4;
+    -fx-border-color: transparent transparent rgba(236, 220, 192, 0.7) transparent;
+    -fx-cursor: hand;
+}
+
+.ligne:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.45);
+}
+
+.ligne-titre {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-graphic-text-gap: 8;
+}
+
+.ligne-detail {
+    -fx-font-size: 12px;
+    -fx-text-fill: -encre-douce;
+    -fx-graphic-text-gap: 6;
+}
+
+.vide {
+    -fx-padding: 20;
+    -fx-text-fill: -encre-douce;
+}
+
+.carte-admin {
+    -fx-background-color: rgba(255, 255, 255, 0.6);
+    -fx-background-radius: 6;
+    -fx-border-color: -ligne;
+    -fx-border-radius: 6;
+    -fx-padding: 12 14 12 14;
+}
+
+.carte-admin > .sourcil {
+    -fx-text-fill: -foret;
+}
+
+/* Encadré « Le saviez-vous ? » en bas du panneau */
+.carte-fait {
+    -fx-background-color: #eef3ef;
+    -fx-background-radius: 6;
+    -fx-border-color: #dde7e0;
+    -fx-border-radius: 6;
+    -fx-padding: 12 14 12 14;
+}
+
+.carte-fait .sourcil {
+    -fx-text-fill: -foret;
+}
+
+.source {
+    -fx-font-size: 11px;
+    -fx-text-fill: -encre-pale;
+}
+
+/* Fiche d'une poubelle */
+.fiche {
+    -fx-padding: 16 20 20 20;
+    -fx-spacing: 16;
+}
+
+.lien {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+    -fx-text-fill: -encre-douce;
+    -fx-cursor: hand;
+}
+
+.lien:hover {
+    -fx-text-fill: -encre;
+    -fx-underline: true;
+}
+
+.sourcil {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -encre-douce;
+}
+
+.valeur {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.badge {
+    -fx-background-color: -subtle;
+    -fx-background-radius: 4;
+    -fx-padding: 3 8 3 8;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -encre-douce;
+}
+
+.badge.etat-disponible { -fx-background-color: #e3efe6; -fx-text-fill: #276a43; }
+.badge.etat-presque_pleine { -fx-background-color: #f7ecd6; -fx-text-fill: #85570f; }
+.badge.etat-pleine { -fx-background-color: #f7e4df; -fx-text-fill: #a6432f; }
+.badge.etat-hors_service { -fx-background-color: #efe7da; -fx-text-fill: #66584a; }
+
+.jauge > .track {
+    -fx-background-color: -subtle;
+    -fx-background-insets: 0;
+    -fx-background-radius: 4;
+}
+
+.jauge > .bar {
+    -fx-background-insets: 0;
+    -fx-background-radius: 4;
+    -fx-padding: 4;
+}
+
+.jauge.etat-disponible > .bar { -fx-background-color: #276a43; }
+.jauge.etat-presque_pleine > .bar { -fx-background-color: #d9a441; }
+.jauge.etat-pleine > .bar { -fx-background-color: #a6432f; }
+.jauge.etat-hors_service > .bar { -fx-background-color: #958676; }
+
+.carte-chaude {
+    -fx-background-color: linear-gradient(to bottom right, #fdf4df, #fbe6cc);
+    -fx-background-radius: 6;
+    -fx-border-color: #f3dcbc;
+    -fx-border-radius: 6;
+    -fx-padding: 12 14 12 14;
+    -fx-spacing: 6;
+}
+
+/* Légende posée sur la carte */
+.legende {
+    -fx-background-color: rgba(253, 247, 234, 0.92);
+    -fx-background-radius: 5;
+    -fx-border-color: rgba(255, 255, 255, 0.7);
+    -fx-border-radius: 5;
+    -fx-padding: 8 12 8 12;
+    -fx-spacing: 14;
+    -fx-effect: dropshadow(gaussian, rgba(60, 40, 20, 0.16), 16, 0, 0, 4);
+}
+
+.legende .label {
+    -fx-font-size: 12px;
+    -fx-text-fill: -encre-douce;
+    -fx-graphic-text-gap: 6;
+}

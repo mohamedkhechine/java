@@ -1,107 +1,132 @@
-
 <!DOCTYPE html>
-<html>
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>Carthage Map</title>
-
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <link rel="stylesheet"
-    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
-
+    <title>Carte EcoTri</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
     <style>
-        html, body, #map {
-            width: 100%;
-            height: 100%;
-            margin: 0;
-            padding: 0;
-            overflow: hidden;
-        }
-        /* light background instead of grey while a tile is still loading */
-        .leaflet-container { background: #f2efe9; }
-        /* hide the hairline seams between tiles on scaled Windows displays */
+        html, body, #carte { width: 100%; height: 100%; margin: 0; padding: 0; overflow: hidden; }
+        .leaflet-container { background: #f6efe2; font-family: "Segoe UI", Arial, sans-serif; }
         .leaflet-tile { outline: 1px solid transparent; }
+        .leaflet-tile-pane { filter: url(#chaud); }
+        .leaflet-control-attribution { background: rgba(255, 253, 248, 0.8); font-size: 10px; color: #958676; }
+        .leaflet-control-attribution a { color: #66584a; }
+
+        .repere { background: none; border: 0; }
+        .pin {
+            position: relative; box-sizing: border-box; width: 30px; height: 30px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; border: 2px solid #fffdf8;
+            box-shadow: 0 1px 4px rgba(29, 38, 34, 0.35); cursor: pointer;
+        }
+        .pin.inutilisable { opacity: 0.55; }
+        .pin.choisie { transform: scale(1.2); box-shadow: 0 0 0 3px #fdf7ea, 0 0 0 6px #9c5426; }
+        .etat {
+            position: absolute; top: -3px; right: -3px; width: 10px; height: 10px;
+            border-radius: 50%; border: 2px solid #fffdf8;
+        }
+        .leaflet-tooltip.bulle {
+            font-size: 12px; font-weight: 500; color: #2a221b;
+            background: rgba(253, 247, 234, 0.95); border: 1px solid #ffffff;
+            border-radius: 6px; box-shadow: 0 6px 18px rgba(60, 40, 20, 0.16); padding: 4px 8px;
+        }
+        .leaflet-tooltip.bulle::before { display: none; }
     </style>
 </head>
-
 <body>
 
-<div id="map"></div>
+<!-- Fond de carte en tons chauds, comme dans Dalila -->
+<svg width="0" height="0" style="position: absolute">
+    <filter id="chaud" color-interpolation-filters="sRGB">
+        <feColorMatrix type="matrix"
+            values="0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0"/>
+        <feComponentTransfer>
+            <feFuncR type="table" tableValues="0.20 0.42 0.72 0.975"/>
+            <feFuncG type="table" tableValues="0.18 0.38 0.66 0.945"/>
+            <feFuncB type="table" tableValues="0.15 0.31 0.55 0.885"/>
+        </feComponentTransfer>
+    </filter>
+</svg>
+
+<div id="carte"></div>
 
 <script>
-    // JavaFX WebView renders CSS 3D transforms badly (tiles jump, flicker,
-    // leave gaps while dragging). This flag makes Leaflet use 2D positioning.
+    // le WebView de JavaFX affiche mal les transformations 3D : positionnement 2D
     window.L_DISABLE_3D = true;
 </script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-
 <script>
-
-    // Only Carthage + Sidi Bou Said: the map cannot leave this box,
-    // so far fewer tiles are ever downloaded.
+    // Carthage et Sidi Bou Saïd uniquement : la carte ne sort pas de ce cadre
     var zone = L.latLngBounds([36.8400, 10.3050], [36.8800, 10.3600]);
 
-    var map = L.map('map', {
+    var map = L.map('carte', {
         maxBounds: zone,
-        maxBoundsViscosity: 1.0,   // hard stop at the edges
-        minZoom: 14,               // no zooming out to the whole country
+        maxBoundsViscosity: 1.0,
+        minZoom: 14,
         maxZoom: 18,
-        zoomControl: true,
         preferCanvas: true,
         zoomAnimation: false,
         fadeAnimation: false,
         markerZoomAnimation: false
     }).fitBounds(zone);
 
-    var tiles = L.tileLayer(
-        'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-        {
-            maxZoom: 18,
-            bounds: zone,            // never request tiles outside the zone
-            updateWhenIdle: false,   // load tiles while dragging, not only after
-            updateWhenZooming: false,
-            keepBuffer: 8,           // keep more off-screen tiles ready
-            attribution: '&copy; OpenStreetMap contributors'
-        }
-    );
+    // OpenStreetMap France : noms de lieux en français
+    L.tileLayer('https://{s}.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png', {
+        subdomains: 'abc',
+        maxZoom: 18,
+        bounds: zone,
+        updateWhenIdle: false,
+        updateWhenZooming: false,
+        keepBuffer: 8,
+        attribution: '&copy; contributeurs OpenStreetMap'
+    }).addTo(map);
 
-    tiles.addTo(map);
+    var ICONE = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" '
+        + 'stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';
 
-    tiles.on('tileerror', function(e) {
-        console.log("Tile loading error:", e);
-    });
+    var calque = L.layerGroup().addTo(map);
+    var reperes = {};
+    var choisie = null;
 
-    var locations = [
-        {
-            name: "Carthage",
-            coords: [36.8530, 10.3230]
-        },
-        {
-            name: "Byrsa",
-            coords: [36.8525, 10.3220]
-        },
-        {
-            name: "Antonine Baths",
-            coords: [36.8560, 10.3330]
-        },
-        {
-            name: "Sidi Bou Said",
-            coords: [36.8705, 10.3472]
-        }
-    ];
-
-    locations.forEach(function(location) {
-        L.marker(location.coords)
-            .addTo(map)
-            .bindPopup(location.name);
-    });
-
-    // Called from Java whenever the window is resized
-    function resizeMap() {
-        map.invalidateSize(false);
+    function icone(p) {
+        var classes = 'pin' + (p.utilisable ? '' : ' inutilisable') + (p.code === choisie ? ' choisie' : '');
+        return L.divIcon({
+            className: 'repere',
+            iconSize: [30, 30],
+            iconAnchor: [15, 15],
+            html: '<div class="' + classes + '" style="background:' + p.couleur + '">' + ICONE
+                + '<span class="etat" style="background:' + p.couleurEtat + '"></span></div>'
+        });
     }
 
+    // Appelées depuis Java (EcranCarte)
+    function afficherPoubelles(liste) {
+        calque.clearLayers();
+        reperes = {};
+        liste.forEach(function (p) {
+            var marqueur = L.marker([p.latitude, p.longitude], { icon: icone(p) })
+                .bindTooltip(p.type, { className: 'bulle', direction: 'top', offset: [0, -16] })
+                .on('click', function () { app.surClicCarte(p.code); })
+                .addTo(calque);
+            reperes[p.code] = { marqueur: marqueur, donnees: p };
+        });
+    }
+
+    function selectionner(code) {
+        choisie = code;
+        Object.keys(reperes).forEach(function (c) {
+            reperes[c].marqueur.setIcon(icone(reperes[c].donnees));
+        });
+        if (reperes[code]) map.setView(reperes[code].marqueur.getLatLng(), Math.max(map.getZoom(), 16));
+    }
+
+    function deselectionner() {
+        selectionner(null);
+    }
+
+    function redimensionner() {
+        map.invalidateSize(false);
+    }
 </script>
 
 </body>

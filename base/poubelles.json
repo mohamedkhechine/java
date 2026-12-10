@@ -1,0 +1,123 @@
+[
+  {
+    "code": "SBS-001",
+    "type": "PLASTIQUE",
+    "latitude": 36.8705,
+    "longitude": 10.3472,
+    "adresse": "Centre du village, Sidi Bou Saïd",
+    "capaciteLitres": 240,
+    "tauxRemplissage": 45,
+    "horsService": false,
+    "heureVidage": "18:30"
+  },
+  {
+    "code": "SBS-002",
+    "type": "VERRE",
+    "latitude": 36.8702,
+    "longitude": 10.3514,
+    "adresse": "Rue Hédi Zarrouk, Sidi Bou Saïd",
+    "capaciteLitres": 360,
+    "tauxRemplissage": 30,
+    "horsService": false,
+    "heureVidage": "07:00"
+  },
+  {
+    "code": "SBS-003",
+    "type": "ORGANIQUE",
+    "latitude": 36.8693,
+    "longitude": 10.3444,
+    "adresse": "Rue de la République, Sidi Bou Saïd",
+    "capaciteLitres": 240,
+    "tauxRemplissage": 85,
+    "horsService": false,
+    "heureVidage": "06:30"
+  },
+  {
+    "code": "SBS-004",
+    "type": "RESIDUEL",
+    "latitude": 36.8703,
+    "longitude": 10.3424,
+    "adresse": "Près de la gare TGM, Sidi Bou Saïd",
+    "capaciteLitres": 660,
+    "tauxRemplissage": 60,
+    "horsService": false,
+    "heureVidage": "21:45"
+  },
+  {
+    "code": "SBS-005",
+    "type": "PAPIER",
+    "latitude": 36.8658,
+    "longitude": 10.3472,
+    "adresse": "Avenue J. Kennedy, Sidi Bou Saïd",
+    "capaciteLitres": 360,
+    "tauxRemplissage": 20,
+    "horsService": false,
+    "heureVidage": "09:15"
+  },
+  {
+    "code": "CAR-001",
+    "type": "PLASTIQUE",
+    "latitude": 36.8674,
+    "longitude": 10.3338,
+    "adresse": "Gare TGM Carthage Amilcar",
+    "capaciteLitres": 660,
+    "tauxRemplissage": 70,
+    "horsService": false,
+    "heureVidage": "14:30"
+  },
+  {
+    "code": "CAR-002",
+    "type": "PAPIER",
+    "latitude": 36.8625,
+    "longitude": 10.3351,
+    "adresse": "Gare TGM Carthage Présidence",
+    "capaciteLitres": 240,
+    "tauxRemplissage": 92,
+    "horsService": false,
+    "heureVidage": "11:00"
+  },
+  {
+    "code": "CAR-003",
+    "type": "VERRE",
+    "latitude": 36.8576,
+    "longitude": 10.3338,
+    "adresse": "Avenue Habib Bourguiba, Carthage",
+    "capaciteLitres": 770,
+    "tauxRemplissage": 55,
+    "horsService": false,
+    "heureVidage": "20:00"
+  },
+  {
+    "code": "CAR-004",
+    "type": "ORGANIQUE",
+    "latitude": 36.851,
+    "longitude": 10.3259,
+    "adresse": "Gare TGM Carthage Dermech",
+    "capaciteLitres": 1100,
+    "tauxRemplissage": 40,
+    "horsService": false,
+    "heureVidage": "05:45"
+  },
+  {
+    "code": "CAR-005",
+    "type": "DANGEREUX",
+    "latitude": 36.8471,
+    "longitude": 10.3218,
+    "adresse": "Gare TGM Carthage Byrsa",
+    "capaciteLitres": 120,
+    "tauxRemplissage": 100,
+    "horsService": false,
+    "heureVidage": "10:00"
+  },
+  {
+    "code": "CAR-006",
+    "type": "RESIDUEL",
+    "latitude": 36.8425,
+    "longitude": 10.3235,
+    "adresse": "Gare TGM Carthage Salammbô",
+    "capaciteLitres": 1100,
+    "tauxRemplissage": 15,
+    "horsService": true,
+    "heureVidage": "19:30"
+  }
+]

@@ -1,0 +1,30 @@
+{
+  "PLASTIQUE": [
+    { "texte": "Il faut environ 15 bouteilles en plastique recyclées pour fabriquer un pull en polaire, et 20 pour garnir un oreiller.", "source": "Citeo" },
+    { "texte": "Avec 4 bouteilles en plastique recyclées, on peut en fabriquer 3 nouvelles.", "source": "Citeo" },
+    { "texte": "Une canette en aluminium recyclée peut revenir en rayon, sous forme de nouvelle canette, en 60 jours environ.", "source": "Nantes Métropole" },
+    { "texte": "Fabriquer un emballage en aluminium recyclé demande 95 % d'énergie en moins qu'avec du métal neuf.", "source": "Office fédéral suisse de l'environnement" }
+  ],
+  "VERRE": [
+    { "texte": "Le verre se recycle à l'infini : une bouteille refondue redevient une bouteille, sans perte de qualité.", "source": "Futura-Sciences" },
+    { "texte": "Chaque fois qu'on ajoute 10 % de verre recyclé dans le four, on économise environ 2,5 % d'énergie.", "source": "ADEME, via Adelphe" },
+    { "texte": "Laver et réutiliser une bouteille consignée consomme environ quatre fois moins d'énergie que la refondre.", "source": "Eco-Emballages" }
+  ],
+  "PAPIER": [
+    { "texte": "Les fibres d'un papier peuvent être recyclées environ sept fois avant de devenir trop courtes.", "source": "Veolia" },
+    { "texte": "En Europe, une fibre de papier est recyclée en moyenne 3,6 fois, contre 2,4 fois dans le monde.", "source": "Veolia" }
+  ],
+  "ORGANIQUE": [
+    { "texte": "Environ 60 % des déchets ménagers tunisiens sont organiques : ils pourraient devenir du compost au lieu de finir en décharge.", "source": "ANGed, 2026" },
+    { "texte": "En décharge, les restes de repas pourrissent sans oxygène et dégagent du méthane. Compostés, ils deviennent un engrais naturel.", "source": "Commission européenne (CORDIS)" },
+    { "texte": "98 % du compost produit à partir de déchets tunisiens et testé par l'ANGed était conforme pour l'agriculture.", "source": "ANGed, 2026" }
+  ],
+  "DANGEREUX": [
+    { "texte": "Le zinc et le manganèse des piles usagées sont récupérés par fusion ou par traitement chimique, puis réutilisés par l'industrie.", "source": "INRS (Québec)" },
+    { "texte": "Les piles alcalines usagées permettent de récupérer jusqu'à 40 % de zinc, un métal utilisé notamment dans le bâtiment.", "source": "Corepile" }
+  ],
+  "RESIDUEL": [
+    { "texte": "La décharge de Borj Chakir, qui reçoit les déchets du Grand Tunis, accueille 3 000 à 3 400 tonnes de déchets par jour.", "source": "Tuniscope, 2026" },
+    { "texte": "Un seul mégot jeté par terre peut polluer jusqu'à 500 litres d'eau : sa place est dans la poubelle résiduelle.", "source": "Office français de la biodiversité" }
+  ]
+}

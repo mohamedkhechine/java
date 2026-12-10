@@ -1,0 +1,8 @@
+[
+  {
+    "identifiant": "admin",
+    "nom": "Équipe EcoTri",
+    "role": "ADMINISTRATEUR",
+    "motDePasseHash": "4da7bb0d8336402bb06dea0f305b0db326b27475db0548441d3799baf8add19f"
+  }
+]

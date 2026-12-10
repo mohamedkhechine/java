@@ -1,10 +1,7 @@
 package com.ecotri;
 
-/**
- * Plain entry point that does not extend Application.
- * Lets VS Code (and a packaged jar) start JavaFX from the classpath
- * without "JavaFX runtime components are missing".
- */
+// Point d'entrée qui n'hérite pas d'Application : évite l'erreur
+// "JavaFX runtime components are missing" depuis VS Code ou un jar.
 public class Launcher {
     public static void main(String[] args) {
         Main.main(args);

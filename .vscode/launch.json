@@ -6,7 +6,8 @@
             "name": "EcoTri",
             "request": "launch",
             "mainClass": "com.ecotri.Launcher",
-            "projectName": "ecotri"
+            "projectName": "ecotri",
+            "cwd": "${workspaceFolder}"
         }
     ]
 }
