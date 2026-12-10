@@ -1,7 +1,9 @@
 package com.ecotri;
 
+import com.ecotri.chatbot.Assistant;
 import com.ecotri.dao.FaitDao;
 import com.ecotri.dao.PoubelleDao;
+import com.ecotri.vue.EcranAssistant;
 import com.ecotri.vue.EcranCarte;
 import com.ecotri.vue.EnTete;
 import javafx.application.Application;
@@ -15,6 +17,11 @@ public class Main extends Application {
     public void start(Stage stage) {
         EcranCarte carte = new EcranCarte(new PoubelleDao(), new FaitDao().trouverTous());
         BorderPane racine = new BorderPane(carte);
+        // chatbot on the right: the Python RAG (ragmodel/server.py) runs in the background
+        Assistant assistant = new Assistant();
+        assistant.demarrer();
+        stage.setOnHidden(e -> assistant.arreter());
+        racine.setRight(new EcranAssistant(assistant));
         // Seul un administrateur connecté peut modifier les poubelles
         racine.setTop(new EnTete("Carte des poubelles", utilisateur -> carte.setAdministrateur(utilisateur != null)));
 
