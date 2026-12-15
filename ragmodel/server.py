@@ -47,5 +47,5 @@ class Chat(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    print(f"Chatbot EcoTri prêt sur http://127.0.0.1:{PORT}/chat", flush=True)
+    print(f"Chatbot Toong prêt sur http://127.0.0.1:{PORT}/chat", flush=True)
     HTTPServer(("127.0.0.1", PORT), Chat).serve_forever()

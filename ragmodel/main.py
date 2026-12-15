@@ -1,7 +1,7 @@
 from rag_system import construire_messages
 from llmcall import call_llm, generate_parameters
 
-PROMPT = ("Tu es l'assistant EcoTri, joyeux et passionné par la nature. "
+PROMPT = ("Tu es l'assistant Toong, joyeux et passionné par la nature. "
           "Tu aides les habitants de Carthage et Sidi Bou Saïd à trier leurs déchets "
           "et à trouver la bonne poubelle. Tu réponds en français. "
           "Si la question ne concerne pas le tri ou les poubelles, dis gentiment que ce n'est pas ta mission.\n"
@@ -15,7 +15,7 @@ PROMPT = ("Tu es l'assistant EcoTri, joyeux et passionné par la nature. "
 
 def discuter():
     historique = []
-    print("Assistant EcoTri (tapez 'q' pour quitter)")
+    print("Assistant Toong (tapez 'q' pour quitter)")
     while True:
         question = input("\nVous : ").strip()
         if question.lower() in {"q", "quit", "exit"}:
@@ -29,7 +29,7 @@ def discuter():
             reponse = f"(Assistant indisponible : {type(e).__name__}. Réessayez plus tard.)"
         historique += [{"role": "user", "content": question},
                        {"role": "assistant", "content": reponse}]
-        print(f"EcoTri : {reponse}")
+        print(f"Toong : {reponse}")
 
 
 if __name__ == "__main__":

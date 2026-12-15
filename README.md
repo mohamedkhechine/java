@@ -1,12 +1,15 @@
-# EcoTri
+# Toong
 
-Application Java 21 + JavaFX 21 (projet Maven). La carte utilise Leaflet et OpenStreetMap dans un `WebView` JavaFX, limitée à Carthage et Sidi Bou Saïd.
+Application Java 21 + JavaFX 21 (projet Maven) pour trier ses déchets à Carthage et Sidi Bou Saïd. La carte utilise Leaflet et OpenStreetMap dans un `WebView` JavaFX.
+
+- **Citoyen** : voir les poubelles sur la carte, envoyer un signalement et lire la réponse, poser une question à l'assistant.
+- **Administrateur** : ajouter, modifier, vider ou supprimer une poubelle, planifier le passage du camion, répondre aux signalements.
 
 ## Lancer l'application
 
 Il faut un **JDK 21 ou plus récent**. JavaFX n'a pas besoin d'être installé : Maven le télécharge.
 
-**VS Code** (Extension Pack for Java installé) : ouvrir le dossier, attendre le chargement du projet Java, puis Exécuter et déboguer → **EcoTri**. Pas besoin d'installer Maven, VS Code a le sien.
+**VS Code** (Extension Pack for Java installé) : ouvrir le dossier, attendre le chargement du projet Java, puis Exécuter et déboguer → **Toong**. Pas besoin d'installer Maven, VS Code a le sien.
 
 **Terminal** (Maven installé), depuis le dossier du projet :
 
@@ -14,30 +17,44 @@ Il faut un **JDK 21 ou plus récent**. JavaFX n'a pas besoin d'être installé :
 mvn javafx:run
 ```
 
-Une connexion internet est nécessaire pour le fond de carte.
+Une connexion internet est nécessaire pour le fond de carte et pour l'assistant.
 
-## Base de données
+## Comptes de démonstration
 
-La base est un simple dossier de fichiers JSON, `base/`, lu et modifié par l'application (il faut donc la lancer depuis le dossier du projet) :
+Ils sont créés au premier lancement.
 
-- `base/poubelles.json` : les poubelles. `type` vaut `PLASTIQUE`, `VERRE`, `PAPIER`, `ORGANIQUE`, `DANGEREUX` ou `RESIDUEL`, `heureVidage` est au format `hh:mm`.
-- `base/utilisateurs.json` : les comptes. Les mots de passe sont stockés sous forme d'empreinte SHA-256 de `identifiant:motdepasse`.
+| Rôle | Email | Mot de passe |
+|---|---|---|
+| Administrateur | `admin@toong.tn` | `toong-admin-2026` |
+| Citoyen | `citoyen@toong.tn` | `toong-citoyen-2026` |
 
-Seul l'administrateur peut modifier la capacité et l'heure de vidage d'une poubelle : bouton **Connexion admin** en haut à droite, puis choisir une poubelle. Les changements sont enregistrés dans `base/poubelles.json`.
+## Assistant
 
-Compte de démonstration : identifiant `admin`, mot de passe `ecotri2026`.
+L'assistant est écrit en Python (dossier `ragmodel/`). L'application le démarre toute seule quand le citoyen ouvre l'écran **Assistant**. À préparer une seule fois :
+
+1. installer Python, puis les bibliothèques : `pip install -r ragmodel/requirements.txt`
+2. créer le fichier `ragmodel/.env` avec la clé Groq : `API_KEY=...` (ce fichier n'est jamais envoyé sur Git)
+
+Sans cela, le reste de l'application fonctionne normalement.
+
+## Données
+
+Les données sont enregistrées dans trois fichiers JSON, créés dans le dossier du projet au premier lancement (il faut donc lancer l'application depuis ce dossier) :
+
+- `poubelles.json` : les poubelles. `type` vaut `PLASTIQUE`, `VERRE`, `PAPIER`, `ORGANIQUE`, `DANGEREUX` ou `RESIDUELLE`.
+- `users.json` : les comptes. Les mots de passe ne sont pas enregistrés en clair.
+- `signalements.json` : les signalements des citoyens et les réponses.
 
 ## Organisation
 
 ```
-pom.xml                                     dépendances (JavaFX, Gson) et build
-base/                                       la base de données (fichiers JSON)
-src/main/java/com/ecotri/Main.java          application JavaFX
-src/main/java/com/ecotri/Launcher.java      point d'entrée pour VS Code / jar
-src/main/java/com/ecotri/modele/            Poubelle et ses sous-classes, Utilisateur, rôles, états
-src/main/java/com/ecotri/dao/               interface Dao et lecture/écriture de la base
-src/main/java/com/ecotri/vue/               en-tête, connexion et écran Carte
-src/main/resources/com/ecotri/style.css     apparence (reprise du projet Dalila)
-src/main/resources/com/ecotri/carte/        map.html (carte Leaflet)
-src/main/resources/com/ecotri/donnees/      faits.json (« Le saviez-vous ? »)
+pom.xml                              dépendances (JavaFX, Gson) et build
+src/main/java/ecrans/                les écrans JavaFX ; Lanceur est le point d'entrée
+src/main/java/models/                les poubelles
+src/main/java/models/persons/        les comptes : citoyen et administrateur
+src/main/java/models/signalements/   les signalements
+src/main/java/models/chatbot/        le lien entre l'application et l'assistant Python
+src/main/resources/ecrans/           style.css, la carte Leaflet (carte.html) et les images
+ragmodel/                            l'assistant : recherche des poubelles et réponses (Python)
+mascot/                              la mascotte
 ```

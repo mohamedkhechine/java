@@ -434,3 +434,20 @@
     -fx-background-color: transparent;
     -fx-padding: 0;
 }
+
+/* L'assistant : les bulles de la conversation */
+.bulle-utilisateur {
+    -fx-background-color: -foret;
+    -fx-background-radius: 2;
+    -fx-padding: 9 13 9 13;
+    -fx-text-fill: white;
+}
+
+.bulle-assistant {
+    -fx-background-color: -menthe-pale;
+    -fx-background-radius: 2;
+    -fx-border-color: -filet;
+    -fx-border-radius: 2;
+    -fx-padding: 9 13 9 13;
+    -fx-line-spacing: 3;
+}

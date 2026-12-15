@@ -10,13 +10,14 @@ import javafx.scene.layout.StackPane;     // pose ses éléments les uns sur les
 import javafx.scene.layout.VBox;          // range ses éléments de haut en bas
 import javafx.scene.shape.Circle;         // un rond
 
+import models.chatbot.Assistant;           // l'assistant, qui répond aux questions sur le tri
 import models.poubelles;                   // la liste des poubelles
 import models.persons.user;                // le citoyen connecté
 import models.persons.users;               // la liste des comptes
 import models.signalements.signalements;   // la liste des signalements
 
 // La page du citoyen.
-// À gauche : le menu vert. Au centre : l'écran choisi dans le menu (la carte ou les signalements).
+// À gauche : le menu vert. Au centre : l'écran choisi dans le menu (la carte, les signalements ou l'assistant).
 public class PageCitoyen extends BorderPane {
 
     private user compte;                     // le citoyen connecté
@@ -24,8 +25,12 @@ public class PageCitoyen extends BorderPane {
     private poubelles lesPoubelles;          // la liste des poubelles
     private signalements lesSignalements;    // la liste des signalements
 
+    private Assistant assistant = new Assistant(); // l'assistant de ce citoyen, avec sa conversation
+    private EcranAssistant ecranAssistant;   // son écran (null tant que le citoyen ne l'a pas ouvert)
+
     private Button boutonCarte = new Button("Carte");               // le bouton du menu qui ouvre la carte
     private Button boutonSignalements = new Button("Signalements"); // le bouton du menu qui ouvre l'écran des signalements
+    private Button boutonAssistant = new Button("Assistant");       // le bouton du menu qui ouvre l'assistant
     private VBox legende = new VBox(8);      // la légende des couleurs, à 8 pixels d'écart
 
     public PageCitoyen(user compte, users lesUsers, poubelles lesPoubelles, signalements lesSignalements) {
@@ -59,6 +64,10 @@ public class PageCitoyen extends BorderPane {
         boutonSignalements.getStyleClass().add("menu-bouton");
         boutonSignalements.setMaxWidth(Double.MAX_VALUE);
         boutonSignalements.setOnAction(e -> afficherSignalements()); // au clic : l'écran des signalements
+
+        boutonAssistant.getStyleClass().add("menu-bouton");
+        boutonAssistant.setMaxWidth(Double.MAX_VALUE);
+        boutonAssistant.setOnAction(e -> afficherAssistant());       // au clic : l'assistant
 
         // La légende : la couleur de chaque type de poubelle.
         // Deux tableaux de même taille : la case i du premier va avec la case i du second.
@@ -94,8 +103,8 @@ public class PageCitoyen extends BorderPane {
         deconnexion.setMaxWidth(Double.MAX_VALUE);
         deconnexion.setOnAction(e -> seDeconnecter()); // au clic : retour à la page de connexion
 
-        VBox menu = new VBox(6, boiteLogo, nom, espace, boutonCarte, boutonSignalements, legende,
-                vide, nomCitoyen, email, deconnexion); // tous les éléments du menu, de haut en bas
+        VBox menu = new VBox(6, boiteLogo, nom, espace, boutonCarte, boutonSignalements, boutonAssistant,
+                legende, vide, nomCitoyen, email, deconnexion); // tous les éléments du menu, de haut en bas
         menu.getStyleClass().add("menu");             // fond vert forêt
         return menu;
     }
@@ -114,15 +123,29 @@ public class PageCitoyen extends BorderPane {
         choisirMenu(boutonSignalements);
     }
 
-    // Colore en menthe le bouton de l'écran affiché, et remet l'autre bouton normal.
+    // Affiche l'assistant au centre de la page.
+    private void afficherAssistant() {
+        if (ecranAssistant == null) {              // première ouverture : on prépare l'assistant
+            assistant.demarrer();                  // démarre le programme Python
+            getScene().getWindow().setOnHidden(e -> assistant.arreter()); // il s'arrêtera quand la fenêtre sera fermée
+            ecranAssistant = new EcranAssistant(assistant);
+        }
+        setCenter(ecranAssistant);                 // toujours le même écran : la conversation est gardée
+        legende.setVisible(false);
+        choisirMenu(boutonAssistant);
+    }
+
+    // Colore en menthe le bouton de l'écran affiché, et remet les autres boutons normaux.
     private void choisirMenu(Button actif) {
-        boutonCarte.getStyleClass().remove("menu-actif");        // on enlève la couleur aux deux boutons...
+        boutonCarte.getStyleClass().remove("menu-actif");        // on enlève la couleur aux trois boutons...
         boutonSignalements.getStyleClass().remove("menu-actif");
+        boutonAssistant.getStyleClass().remove("menu-actif");
         actif.getStyleClass().add("menu-actif");                 // ...puis on la donne au bouton choisi
     }
 
     // Retour à la page de connexion.
     private void seDeconnecter() {
+        assistant.arreter(); // la conversation est finie : on arrête le programme Python
         getScene().setRoot(new PageConnexion(lesUsers, lesPoubelles, lesSignalements)); // remplace la page affichée
     }
 }
