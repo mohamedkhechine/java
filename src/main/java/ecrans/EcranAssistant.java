@@ -83,7 +83,7 @@ public class EcranAssistant extends VBox {
     }
 
     // Enlève la mise en forme que l'assistant ajoute parfois (titres #, gras **, tableaux |) pour garder un texte simple.
-    private static String nettoyer(String texte) {
+    static String nettoyer(String texte) {
         StringBuilder propre = new StringBuilder();        // le texte final, construit ligne par ligne
         for (String ligne : texte.strip().split("\\R")) {  // \\R : un retour à la ligne
             String l = ligne.strip();

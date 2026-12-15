@@ -40,8 +40,9 @@ public class PageConnexion extends HBox {
     }
 
     // Partie gauche : le panneau vert avec le logo, le nom et le slogan.
-    private StackPane creerCouverture() {
-        ImageView logo = new ImageView(getClass().getResource("logo.png").toExternalForm()); // l'image logo.png, rangée à côté de cette classe
+    // « static » et sans « private » : la page d'inscription l'utilise aussi.
+    static StackPane creerCouverture() {
+        ImageView logo = new ImageView(PageConnexion.class.getResource("logo.png").toExternalForm()); // l'image logo.png, rangée à côté de cette classe
         logo.setFitWidth(44);                     // affichée en 44 pixels de large
         logo.setFitHeight(44);                    // et 44 pixels de haut
         StackPane boiteLogo = new StackPane(logo); // le logo posé au centre d'un carré blanc
@@ -97,12 +98,17 @@ public class PageConnexion extends HBox {
         bouton.setDefaultButton(true);                  // la touche Entrée déclenche aussi le bouton
         bouton.setOnAction(e -> seConnecter());         // au clic, on appelle seConnecter()
 
+        Button inscription = new Button("Créer un compte"); // pour un citoyen qui n'a pas encore de compte
+        inscription.getStyleClass().add("bouton-secondaire");
+        inscription.setMaxWidth(Double.MAX_VALUE);
+        inscription.setOnAction(e -> getScene().setRoot(new PageInscription(lesUsers, lesPoubelles, lesSignalements)));
+
         VBox carte = new VBox(16,                       // les éléments de la carte, à 16 pixels d'écart
                 new VBox(6, titre, chapeau),            // chaque champ est rangé sous son nom
                 new VBox(6, etiquetteEmail, email),
                 new VBox(6, etiquetteMotDePasse, motDePasse),
                 message,
-                bouton);
+                new VBox(8, bouton, inscription));
         carte.getStyleClass().add("carte");             // fond blanc, bordure verte claire
         carte.setMaxSize(400, Region.USE_PREF_SIZE);    // 400 pixels de large au plus, et la hauteur de son contenu
 
@@ -119,7 +125,7 @@ public class PageConnexion extends HBox {
     // rayon : sa taille en pixels ; style : sa classe CSS (sa couleur) ;
     // coin : l'endroit du panneau où il est posé ; x et y : son décalage depuis ce coin.
     // Un rond peut dépasser du bord : la partie qui dépasse ne se voit pas.
-    private Circle rond(double rayon, String style, Pos coin, double x, double y) {
+    static Circle rond(double rayon, String style, Pos coin, double x, double y) {
         Circle c = new Circle(rayon);
         c.getStyleClass().add(style);
         StackPane.setAlignment(c, coin);

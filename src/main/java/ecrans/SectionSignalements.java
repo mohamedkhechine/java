@@ -14,6 +14,8 @@ import javafx.scene.layout.Region;            // une zone vide
 import javafx.scene.layout.VBox;              // range ses éléments de haut en bas
 import javafx.scene.shape.Circle;             // un rond
 
+import javafx.application.Platform;
+import models.chatbot.Rapport;
 import models.persons.admin;                  // l'administrateur, qui répond aux signalements
 import models.persons.user;                   // un compte
 import models.persons.users;                  // la liste des comptes
@@ -31,6 +33,9 @@ public class SectionSignalements extends VBox {
 
     private Label resume = new Label();      // le texte sous le titre : nombre en attente...
     private VBox cartes = new VBox(12);      // les cartes des signalements, à 12 pixels d'écart
+
+    private Button boutonRapport = new Button("Générer un rapport"); // demande le rapport à l'IA
+    private VBox panneauRapport = new VBox(10);   // le rapport (vide tant qu'on n'a pas cliqué)
 
     // Le format des dates : 15/12/2026 à 14:30 (le « à » est entre apostrophes car c'est du texte, pas un code de date)
     private DateTimeFormatter format = DateTimeFormatter.ofPattern("dd/MM/yyyy 'à' HH:mm");
@@ -51,7 +56,16 @@ public class SectionSignalements extends VBox {
         defilement.setFitToWidth(true);                 // les cartes prennent toute la largeur
         VBox.setVgrow(defilement, Priority.ALWAYS);     // la liste prend toute la hauteur sous le titre
 
-        getChildren().addAll(new VBox(4, titre, resume), defilement);
+        boutonRapport.getStyleClass().add("bouton");
+        boutonRapport.setOnAction(e -> genererRapport());
+        panneauRapport.getStyleClass().add("panneau");
+
+        Region espace = new Region();                   // pousse le bouton tout à droite
+        HBox.setHgrow(espace, Priority.ALWAYS);
+        HBox entete = new HBox(12, new VBox(4, titre, resume), espace, boutonRapport);
+        entete.setAlignment(Pos.CENTER_LEFT);
+
+        getChildren().addAll(entete, defilement);
         getStyleClass().add("papier");                  // fond de papier, comme le cahier
 
         afficher();                                     // on remplit la liste
@@ -60,6 +74,9 @@ public class SectionSignalements extends VBox {
     // Refait toutes les cartes : d'abord les signalements en attente, puis ceux déjà traités.
     private void afficher() {
         cartes.getChildren().clear();                  // on enlève les anciennes cartes
+        if (!panneauRapport.getChildren().isEmpty()) {
+            cartes.getChildren().add(panneauRapport);  // le rapport reste en haut de la liste
+        }
         List<signalement> liste = lesSignalements.getListe();
 
         for (signalement s : liste) {                  // 1er passage : ceux en attente
@@ -77,6 +94,27 @@ public class SectionSignalements extends VBox {
         }
 
         resume.setText(lesSignalements.enAttente().size() + " en attente · " + liste.size() + " au total");
+    }
+
+    // Demande le rapport à l'IA et l'affiche au-dessus des signalements.
+    private void genererRapport() {
+        Label titre = new Label("Rapport de l'IA");
+        titre.getStyleClass().add("fiche-titre");
+        Label texte = new Label("Rédaction en cours...");
+        texte.setWrapText(true);
+        panneauRapport.getChildren().setAll(titre, texte);
+        afficher();
+        boutonRapport.setDisable(true);                // pas de deuxième clic pendant l'attente
+
+        Thread fil = new Thread(() -> {                // un fil à part : l'écran ne se bloque pas
+            String rapport = EcranAssistant.nettoyer(new Rapport().generer());
+            Platform.runLater(() -> {                  // seul le fil de JavaFX peut modifier l'écran
+                texte.setText(rapport);
+                boutonRapport.setDisable(false);
+            });
+        });
+        fil.setDaemon(true);                           // ce fil s'arrête avec l'application
+        fil.start();
     }
 
     // La carte d'un signalement.

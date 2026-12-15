@@ -40,6 +40,15 @@ public class users {
         return creer(role, id, nom, prenom, email, motDePasse, LocalDate.now()); // appelle la méthode ci-dessus avec la date du jour
     }
 
+    // Le prochain identifiant libre pour un citoyen : U1, U2, U3...
+    public String prochainId() {
+        int numero = 1;
+        while (trouverParId("U" + numero) != null) { // tant que cet identifiant est pris, on essaie le suivant
+            numero++;
+        }
+        return "U" + numero;
+    }
+
     // Ajoute un compte. L'identifiant et l'email doivent être uniques.
     public void ajouter(user u) {
         if (trouverParId(u.getId()) != null) {       // un compte a déjà cet identifiant ?

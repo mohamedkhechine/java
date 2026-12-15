@@ -67,22 +67,37 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
 <script>
+    // La zone affichée : Carthage et Sidi Bou Saïd seulement.
+    // Deux coins suffisent : sud-ouest puis nord-est, chacun écrit [latitude, longitude].
+    var zone = L.latLngBounds([36.838, 10.305], [36.882, 10.360]);
+
     // On crée la carte dans la zone « carte ».
     // Les animations (zoom, fondu) sont coupées : le navigateur de JavaFX les affiche mal.
     // setView([latitude, longitude], zoom) centre la carte sur Carthage et Sidi Bou Saïd, au zoom 14.
     var carte = L.map('carte', {
         zoomAnimation: false,
         fadeAnimation: false,
-        markerZoomAnimation: false
+        markerZoomAnimation: false,
+        minZoom: 14,                // on ne peut pas dézoomer plus loin que la zone
+        maxBounds: zone,            // on ne peut pas sortir de la zone en déplaçant la carte...
+        maxBoundsViscosity: 1       // ...le bord est ferme, la carte ne glisse pas au-delà
     }).setView([36.858, 10.335], 14);
 
     // Le fond de carte : de petites images carrées (les « tuiles ») envoyées par OpenStreetMap France.
     // Dans l'adresse : {z} est le zoom, {x} et {y} la position de la tuile, {s} un des serveurs a, b ou c.
     L.tileLayer('https://{s}.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png', {
         subdomains: 'abc',                                 // les trois serveurs à utiliser
+        bounds: zone,                                      // on ne télécharge que les tuiles de la zone
         maxZoom: 18,                                       // on ne peut pas zoomer plus que 18
         attribution: '&copy; contributeurs OpenStreetMap'  // la mention obligatoire des auteurs de la carte
     }).addTo(carte);
+
+    // Les tuiles du bord dépassent un peu de la zone : un cache couleur crème couvre tout ce qui est dehors.
+    // C'est un grand rectangle (le premier contour) percé d'un trou (le deuxième contour : la zone).
+    L.polygon([
+        [[36, 9], [36, 12], [38, 12], [38, 9]],
+        [zone.getSouthWest(), zone.getSouthEast(), zone.getNorthEast(), zone.getNorthWest()]
+    ], { stroke: false, fillColor: '#f6efe2', fillOpacity: 1, interactive: false }).addTo(carte);
 
     // Un groupe qui réunit tous les ronds des poubelles : il permet ensuite de cadrer la carte sur eux.
     var groupe = L.featureGroup().addTo(carte);

@@ -14,8 +14,12 @@ from llmcall import call_llm, generate_parameters
 PORT = 5005
 # repeated next to each question: models follow a rule placed here far better than at the top
 RAPPEL = ("\n\n[Consigne : réponds en 2 à 4 phrases courtes, texte simple sans tableau ni gras. "
-          "Propose au plus 3 poubelles de la liste, une par ligne : • Lieu (type) · remplissage · vidage. "
-          "N'invente aucun lieu, magasin ou point de collecte absent de la liste.]")
+          "Si la question est générale (recyclage, nature, bavardage), réponds-y directement, sans citer de poubelle. "
+          "Si on cherche où jeter quelque chose, propose au plus 3 poubelles de la liste, "
+          "une par ligne : • Lieu (type) · remplissage · vidage. "
+          "N'invente aucun lieu, magasin ou point de collecte absent de la liste. "
+          "Si c'est une vraie question, termine par une ligne qui commence par « Fun fact : » avec une phrase de sensibilisation nouvelle, "
+          "vraie et sans chiffre : l'effet des déchets sur la nature ou un bienfait du recyclage.]")
 
 
 class Chat(BaseHTTPRequestHandler):

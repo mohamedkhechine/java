@@ -195,6 +195,12 @@ def rechercher(question, nb=5):
     return "\n".join(lignes)
 
 
+def poubelle_disponible(contexte):
+    """vrai si au moins une poubelle trouvée n'est ni pleine ni hors service"""
+    return any("|" in ligne and "(PLEINE)" not in ligne and "(HORS SERVICE)" not in ligne
+               for ligne in contexte.split("\n"))
+
+
 def construire_messages(question, historique, prompt_systeme):
     """system prompt + bins found + history + new question"""
     contexte = rechercher(question)
@@ -202,4 +208,9 @@ def construire_messages(question, historique, prompt_systeme):
                f"Poubelles utiles pour cette question (code | type | adresse | état | vidage | distance) :\n"
                f"{contexte}\n"
                f"Ne conseille jamais une poubelle PLEINE ou HORS SERVICE.")
+    if not poubelle_disponible(contexte):  # le code vérifie, pour que l'IA n'invente pas un autre endroit
+        systeme += ("\nAUCUNE de ces poubelles n'est utilisable en ce moment. Si l'utilisateur cherche où jeter ce déchet, "
+                    "dis-le clairement et conseille de le garder chez lui, en sécurité, jusqu'au prochain vidage "
+                    "(donne la date si elle est prévue). Ne cite aucun autre lieu : ni magasin, ni déchetterie, "
+                    "ni centre de tri, car tu ne sais pas s'ils existent.")
     return [{"role": "system", "content": systeme}] + historique + [{"role": "user", "content": question}]
