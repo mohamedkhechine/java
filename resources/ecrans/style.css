@@ -1,0 +1,453 @@
+/* Apparence de Toong, reprise du cahier de conception :
+   vert forêt, vert sapin, menthe, papier crème, titres en Century Gothic. */
+
+/* Les couleurs, nommées une fois ici puis réutilisées partout avec leur nom */
+.root {
+    -foret: #1c573b;
+    -sapin: #2f7a52;
+    -menthe: #63b68c;
+    -menthe-clair: #d9ece1;
+    -menthe-pale: #f0f7f3;
+    -papier: #f1eee9;
+    -encre: #1d2b24;
+    -gris: #5b6a62;
+    -filet: #d3e3d9;
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 13px;
+}
+
+/* Couleur du texte par défaut */
+.label {
+    -fx-text-fill: -encre;
+}
+
+/* Partie gauche : comme la couverture du cahier */
+.couverture {
+    -fx-background-color: -foret;
+    -fx-padding: 44 48 44 48;
+    -fx-min-width: 460;
+    -fx-max-width: 460;
+}
+
+.logo-boite {
+    -fx-background-color: white;
+    -fx-background-radius: 2;
+    -fx-padding: 9;
+}
+
+.grand-titre {
+    -fx-font-family: "Century Gothic";
+    -fx-font-size: 62px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.manuscrit {
+    -fx-font-family: "Segoe Script";
+    -fx-font-size: 21px;
+    -fx-text-fill: #8fd1ad;
+    -fx-line-spacing: 4;
+}
+
+/* Les ronds décoratifs */
+.rond-sapin {
+    -fx-fill: -sapin;
+    -fx-opacity: 0.55;
+}
+
+.rond-sombre {
+    -fx-fill: #17492f;
+}
+
+.rond-foret {
+    -fx-fill: -foret;
+}
+
+/* Un rond rempli de fines rayures : un dégradé qui se répète tous les 7 pixels */
+.rayures-blanches {
+    -fx-fill: linear-gradient(from 0px 0px to 7px 7px, repeat,
+            rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0.3) 18%, transparent 18%, transparent 100%);
+}
+
+.rayures-vertes {
+    -fx-fill: linear-gradient(from 0px 0px to 7px 7px, repeat,
+            rgba(47, 122, 82, 0.45) 0%, rgba(47, 122, 82, 0.45) 14%, transparent 14%, transparent 100%);
+}
+
+/* Partie droite : le fond de papier du cahier */
+.papier {
+    -fx-background-color: -papier;
+    -fx-background-image: url("papier.jpg");
+    -fx-background-size: cover;
+    -fx-padding: 32;
+}
+
+.carte {
+    -fx-background-color: rgba(255, 255, 255, 0.92);
+    -fx-background-radius: 2;
+    -fx-border-color: -filet;
+    -fx-border-radius: 2;
+    -fx-padding: 30 32 30 32;
+}
+
+.puce {
+    -fx-fill: -menthe;
+}
+
+.titre {
+    -fx-font-family: "Century Gothic";
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -foret;
+    -fx-graphic-text-gap: 12;
+}
+
+.chapeau {
+    -fx-font-size: 14px;
+    -fx-text-fill: -gris;
+}
+
+.etiquette {
+    -fx-font-family: "Century Gothic";
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -sapin;
+}
+
+/* Les champs de saisie */
+.champ {
+    -fx-background-color: -menthe-pale;
+    -fx-background-radius: 2;
+    -fx-border-color: -filet;
+    -fx-border-radius: 2;
+    -fx-padding: 9 12 9 12;
+    -fx-font-size: 14px;
+    -fx-text-fill: -encre;
+    -fx-prompt-text-fill: #95a59c;
+}
+
+/* :focused s'applique au champ dans lequel on est en train d'écrire */
+.champ:focused {
+    -fx-background-color: white;
+    -fx-border-color: -sapin;
+}
+
+.bouton {
+    -fx-background-color: -foret;
+    -fx-background-radius: 2;
+    -fx-background-insets: 0;
+    -fx-padding: 11;
+    -fx-font-family: "Century Gothic";
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+    -fx-cursor: hand;
+}
+
+/* :hover s'applique quand la souris passe sur le bouton */
+.bouton:hover {
+    -fx-background-color: -sapin;
+}
+
+/* Les messages sous les champs, encadrés comme les notes du cahier */
+.message-erreur {
+    -fx-background-color: #f7e4dc;
+    -fx-border-color: #b5523b;
+    -fx-border-width: 0 0 0 4;
+    -fx-padding: 8 12 8 12;
+    -fx-text-fill: #8f3a26;
+}
+
+.message-ok {
+    -fx-background-color: -menthe-clair;
+    -fx-border-color: -sapin;
+    -fx-border-width: 0 0 0 4;
+    -fx-padding: 8 12 8 12;
+    -fx-text-fill: -foret;
+}
+
+/* Espace administrateur */
+
+/* Le menu vert à gauche */
+.menu {
+    -fx-background-color: -foret;
+    -fx-padding: 28 18 24 18;
+    -fx-min-width: 230;
+    -fx-max-width: 230;
+}
+
+.menu-nom {
+    -fx-font-family: "Century Gothic";
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+    -fx-padding: 10 0 0 0;
+}
+
+.menu-sourcil {
+    -fx-font-family: "Century Gothic";
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #8fd1ad;
+    -fx-padding: 0 0 22 0;
+}
+
+.menu-bouton {
+    -fx-background-color: transparent;
+    -fx-background-radius: 2;
+    -fx-background-insets: 0;
+    -fx-padding: 10 14 10 14;
+    -fx-alignment: center-left;
+    -fx-font-size: 14px;
+    -fx-text-fill: #e7f3ec;
+    -fx-cursor: hand;
+}
+
+.menu-bouton:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Le bouton de l'écran affiché : écrit après .menu-bouton:hover pour passer devant */
+.menu-actif, .menu-actif:hover {
+    -fx-background-color: -menthe;
+    -fx-text-fill: -foret;
+    -fx-font-weight: bold;
+}
+
+.menu-admin {
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.menu-email {
+    -fx-font-size: 12px;
+    -fx-text-fill: #a9cbb8;
+    -fx-padding: 0 0 10 0;
+}
+
+.menu-deconnexion {
+    -fx-background-color: transparent;
+    -fx-background-radius: 2;
+    -fx-background-insets: 0;
+    -fx-border-color: rgba(255, 255, 255, 0.35);
+    -fx-border-radius: 2;
+    -fx-padding: 8;
+    -fx-text-fill: white;
+    -fx-cursor: hand;
+}
+
+.menu-deconnexion:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Les cartes blanches des écrans admin */
+.panneau {
+    -fx-background-color: rgba(255, 255, 255, 0.92);
+    -fx-background-radius: 2;
+    -fx-border-color: -filet;
+    -fx-border-radius: 2;
+    -fx-padding: 20 22 20 22;
+}
+
+/* Une ligne de la liste des poubelles */
+.ligne {
+    -fx-background-color: rgba(255, 255, 255, 0.92);
+    -fx-background-radius: 2;
+    -fx-border-color: -filet;
+    -fx-border-radius: 2;
+    -fx-padding: 12 16 12 16;
+    -fx-alignment: center-left;
+    -fx-cursor: hand;
+}
+
+.ligne:hover {
+    -fx-border-color: -menthe;
+}
+
+.ligne-choisie, .ligne-choisie:hover {
+    -fx-background-color: -menthe-pale;
+    -fx-border-color: -sapin;
+}
+
+.ligne-code {
+    -fx-font-family: "Century Gothic";
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -foret;
+}
+
+.texte-discret {
+    -fx-font-size: 12px;
+    -fx-text-fill: -gris;
+}
+
+/* La couleur de chaque type de poubelle (le nom vient de getCouleur()) */
+.couleur-bleu   { -fx-fill: #2f6fa3; }
+.couleur-jaune  { -fx-fill: #e3b23c; }
+.couleur-vert   { -fx-fill: #44854f; }
+.couleur-marron { -fx-fill: #8a5a3b; }
+.couleur-rouge  { -fx-fill: #c0392b; }
+.couleur-grise  { -fx-fill: #8c8c8c; }
+
+/* La jauge de remplissage : .track est le fond, .bar est la partie remplie */
+.jauge > .track {
+    -fx-background-color: -menthe-clair;
+    -fx-background-radius: 2;
+    -fx-background-insets: 0;
+}
+
+.jauge > .bar {
+    -fx-background-color: -sapin;
+    -fx-background-radius: 2;
+    -fx-background-insets: 0;
+    -fx-padding: 4;
+}
+
+.jauge.etat-PRESQUE_PLEINE > .bar { -fx-background-color: #d9902f; }
+.jauge.etat-PLEINE > .bar         { -fx-background-color: #b5523b; }
+.jauge.etat-HORS_SERVICE > .bar   { -fx-background-color: #9aa59f; }
+
+/* Les badges d'état (poubelles) et de statut (signalements) */
+.badge {
+    -fx-background-radius: 2;
+    -fx-padding: 3 9 3 9;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.badge.etat-DISPONIBLE, .badge.statut-VALIDE {
+    -fx-background-color: -menthe-clair;
+    -fx-text-fill: -foret;
+}
+
+.badge.etat-PRESQUE_PLEINE, .badge.statut-EN_ATTENTE {
+    -fx-background-color: #fbeed6;
+    -fx-text-fill: #8a5a12;
+}
+
+.badge.etat-PLEINE, .badge.statut-REJETE {
+    -fx-background-color: #f7e4dc;
+    -fx-text-fill: #8f3a26;
+}
+
+.badge.etat-HORS_SERVICE {
+    -fx-background-color: #e4e7e5;
+    -fx-text-fill: #4f5a54;
+}
+
+/* La fiche d'une poubelle */
+.fiche-titre {
+    -fx-font-family: "Century Gothic";
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -foret;
+}
+
+.info-nom {
+    -fx-min-width: 125;
+    -fx-text-fill: -gris;
+}
+
+.info-valeur {
+    -fx-font-weight: bold;
+}
+
+/* Une réponse déjà donnée, encadrée comme les notes du cahier */
+.note {
+    -fx-background-color: -menthe-clair;
+    -fx-border-color: -sapin;
+    -fx-border-width: 0 0 0 4;
+    -fx-padding: 8 12 8 12;
+}
+
+/* Les autres boutons */
+.bouton-secondaire {
+    -fx-background-color: white;
+    -fx-background-radius: 2;
+    -fx-background-insets: 0;
+    -fx-border-color: -sapin;
+    -fx-border-radius: 2;
+    -fx-padding: 9 14 9 14;
+    -fx-font-weight: bold;
+    -fx-text-fill: -foret;
+    -fx-cursor: hand;
+}
+
+.bouton-secondaire:hover {
+    -fx-background-color: -menthe-pale;
+}
+
+.bouton-danger {
+    -fx-background-color: transparent;
+    -fx-background-radius: 2;
+    -fx-background-insets: 0;
+    -fx-border-color: #e2b7a8;
+    -fx-border-radius: 2;
+    -fx-padding: 9 14 9 14;
+    -fx-text-fill: #a6432f;
+    -fx-cursor: hand;
+}
+
+.bouton-danger:hover {
+    -fx-background-color: #f7e4dc;
+}
+
+/* Les listes déroulantes */
+.combo-box {
+    -fx-background-color: white;
+    -fx-background-radius: 2;
+    -fx-background-insets: 0;
+    -fx-border-color: -filet;
+    -fx-border-radius: 2;
+    -fx-padding: 3 4 3 4;
+}
+
+/* Les zones qui défilent : sans fond ni bordure, on voit le papier derrière */
+.scroll-pane, .scroll-pane > .viewport {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+/* Espace citoyen */
+
+/* Une ligne de la légende, dans le menu vert */
+.legende {
+    -fx-text-fill: #e7f3ec;
+    -fx-graphic-text-gap: 10;
+}
+
+/* La phrase d'aide sous la légende */
+.legende-aide {
+    -fx-font-size: 12px;
+    -fx-text-fill: #a9cbb8;
+    -fx-padding: 6 0 0 0;
+}
+
+/* La légende entière : un espace la sépare des boutons du menu */
+.legende-boite {
+    -fx-padding: 22 0 0 0;
+}
+
+/* L'intérieur d'un champ de plusieurs lignes : transparent, on voit la couleur du champ derrière */
+.champ .content {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+/* L'assistant : les bulles de la conversation */
+.bulle-utilisateur {
+    -fx-background-color: -foret;
+    -fx-background-radius: 2;
+    -fx-padding: 9 13 9 13;
+    -fx-text-fill: white;
+}
+
+.bulle-assistant {
+    -fx-background-color: -menthe-pale;
+    -fx-background-radius: 2;
+    -fx-border-color: -filet;
+    -fx-border-radius: 2;
+    -fx-padding: 9 13 9 13;
+    -fx-line-spacing: 3;
+}

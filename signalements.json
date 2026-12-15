@@ -1,0 +1,34 @@
+[
+  {
+    "id": 1,
+    "idUser": "U1",
+    "codePoubelle": "CAR-005",
+    "description": "La poubelle déborde, des piles sont tombées par terre.",
+    "date": "2026-12-15T20:42:51.893477100",
+    "statut": "REJETE",
+    "reponse": "Ce signalement n\u0027a pas été retenu."
+  },
+  {
+    "id": 2,
+    "idUser": "U1",
+    "codePoubelle": "CAR-006",
+    "description": "Le couvercle est cassé, la poubelle ne ferme plus.",
+    "date": "2026-12-15T20:42:51.895496400",
+    "statut": "EN_ATTENTE"
+  },
+  {
+    "id": 3,
+    "idUser": "U1",
+    "description": "Il manque une poubelle à verre près de la plage.",
+    "date": "2026-12-15T20:42:51.897477400",
+    "statut": "EN_ATTENTE"
+  },
+  {
+    "id": 4,
+    "idUser": "U1",
+    "codePoubelle": "SBS-002",
+    "description": "a",
+    "date": "2026-12-15T20:55:02.026030",
+    "statut": "EN_ATTENTE"
+  }
+]

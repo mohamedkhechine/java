@@ -1,0 +1,76 @@
+[
+  {
+    "type": "PLASTIQUE",
+    "code": "SBS-001",
+    "capaciteLitres": 240,
+    "longitude": 10.3472,
+    "latitude": 36.8705,
+    "tauxRemplissage": 45,
+    "horsService": false
+  },
+  {
+    "type": "VERRE",
+    "code": "SBS-002",
+    "capaciteLitres": 360,
+    "longitude": 10.3514,
+    "latitude": 36.8702,
+    "tauxRemplissage": 30,
+    "horsService": false
+  },
+  {
+    "type": "ORGANIQUE",
+    "code": "SBS-003",
+    "capaciteLitres": 240,
+    "longitude": 10.3444,
+    "latitude": 36.8693,
+    "tauxRemplissage": 85,
+    "horsService": false,
+    "prochainVidage": "2026-12-15T21:27:51.891476100"
+  },
+  {
+    "type": "RESIDUELLE",
+    "code": "SBS-004",
+    "capaciteLitres": 660,
+    "longitude": 10.3424,
+    "latitude": 36.8703,
+    "tauxRemplissage": 60,
+    "horsService": false
+  },
+  {
+    "type": "PAPIER",
+    "code": "SBS-005",
+    "capaciteLitres": 360,
+    "longitude": 10.3472,
+    "latitude": 36.8658,
+    "tauxRemplissage": 20,
+    "horsService": false
+  },
+  {
+    "type": "PAPIER",
+    "code": "CAR-002",
+    "capaciteLitres": 240,
+    "longitude": 10.3351,
+    "latitude": 36.8625,
+    "tauxRemplissage": 92,
+    "horsService": false,
+    "prochainVidage": "2026-12-15T22:12:51.891476100"
+  },
+  {
+    "type": "DANGEREUX",
+    "code": "CAR-005",
+    "capaciteLitres": 120,
+    "longitude": 10.3218,
+    "latitude": 36.8471,
+    "tauxRemplissage": 100,
+    "horsService": false
+  },
+  {
+    "type": "RESIDUELLE",
+    "code": "CAR-006",
+    "capaciteLitres": 1100,
+    "longitude": 10.3235,
+    "latitude": 36.8425,
+    "tauxRemplissage": 15,
+    "horsService": true
+  }
+]
