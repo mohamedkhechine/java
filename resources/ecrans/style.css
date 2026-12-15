@@ -29,10 +29,9 @@
     -fx-max-width: 460;
 }
 
+/* Le logo est posé directement sur le panneau vert */
 .logo-boite {
-    -fx-background-color: white;
-    -fx-background-radius: 2;
-    -fx-padding: 9;
+    -fx-background-color: transparent;
 }
 
 .grand-titre {

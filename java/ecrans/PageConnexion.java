@@ -43,11 +43,11 @@ public class PageConnexion extends HBox {
     // « static » et sans « private » : la page d'inscription l'utilise aussi.
     static StackPane creerCouverture() {
         ImageView logo = new ImageView(PageConnexion.class.getResource("logo.png").toExternalForm()); // l'image logo.png, rangée à côté de cette classe
-        logo.setFitWidth(44);                     // affichée en 44 pixels de large
-        logo.setFitHeight(44);                    // et 44 pixels de haut
-        StackPane boiteLogo = new StackPane(logo); // le logo posé au centre d'un carré blanc
+        logo.setFitWidth(62);                     // affichée en 62 pixels de large
+        logo.setFitHeight(62);                    // et 62 pixels de haut
+        StackPane boiteLogo = new StackPane(logo); // la boîte du logo, transparente
         boiteLogo.getStyleClass().add("logo-boite");
-        boiteLogo.setMaxSize(Region.USE_PREF_SIZE, Region.USE_PREF_SIZE); // le carré garde sa taille, sans s'étirer sur toute la largeur
+        boiteLogo.setMaxSize(Region.USE_PREF_SIZE, Region.USE_PREF_SIZE); // la boîte garde sa taille, sans s'étirer sur toute la largeur
 
         Label nom = new Label("T O O N G");            // JavaFX ne sait pas espacer les lettres : on met des espaces
         nom.getStyleClass().add("grand-titre");

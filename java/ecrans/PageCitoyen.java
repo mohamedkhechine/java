@@ -46,11 +46,11 @@ public class PageCitoyen extends BorderPane {
     // Le menu vert à gauche : le logo, les boutons des écrans, la légende, puis le citoyen et la déconnexion.
     private VBox creerMenu() {
         ImageView logo = new ImageView(getClass().getResource("logo.png").toExternalForm()); // le logo de Toong
-        logo.setFitWidth(30);                         // affiché en 30 x 30 pixels
-        logo.setFitHeight(30);
-        StackPane boiteLogo = new StackPane(logo);    // le logo posé dans un carré blanc
+        logo.setFitWidth(48);                         // affiché en 48 x 48 pixels
+        logo.setFitHeight(48);
+        StackPane boiteLogo = new StackPane(logo);    // la boîte du logo, transparente
         boiteLogo.getStyleClass().add("logo-boite");
-        boiteLogo.setMaxSize(Region.USE_PREF_SIZE, Region.USE_PREF_SIZE); // le carré garde sa taille
+        boiteLogo.setMaxSize(Region.USE_PREF_SIZE, Region.USE_PREF_SIZE); // la boîte garde sa taille
 
         Label nom = new Label("T O O N G");           // le nom de l'application
         nom.getStyleClass().add("menu-nom");
