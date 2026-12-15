@@ -3,6 +3,14 @@
     "configurations": [
         {
             "type": "java",
+            "name": "Toong",
+            "request": "launch",
+            "mainClass": "ecrans.Lanceur",
+            "projectName": "ecotri",
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            "type": "java",
             "name": "EcoTri",
             "request": "launch",
             "mainClass": "com.ecotri.Launcher",

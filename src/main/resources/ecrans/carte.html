@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<!-- La page web de la carte.
+     Elle est affichée dans le petit navigateur (WebView) de SectionCarte.java.
+     Elle est écrite en HTML (le contenu) et en JavaScript (le code), pas en Java. -->
+<html lang="fr">
+<head>
+    <!-- UTF-8 : pour que les accents s'affichent correctement -->
+    <meta charset="UTF-8">
+
+    <!-- L'apparence de Leaflet (la bibliothèque qui dessine la carte), téléchargée depuis internet -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <style>
+        /* La carte prend toute la page, sans marge autour */
+        html, body, #carte { width: 100%; height: 100%; margin: 0; }
+
+        /* Le fond crème de Dalila, visible le temps que les images de la carte arrivent */
+        .leaflet-container { background: #f6efe2; }
+
+        /* Les images de la carte (les tuiles) passent par le filtre « chaud » défini plus bas */
+        .leaflet-tile-pane { filter: url(#chaud); }
+
+        /* La mention des auteurs, en bas à droite, aux couleurs de Dalila */
+        .leaflet-control-attribution { background: rgba(253, 247, 234, 0.85); color: #958676; font-size: 10px; }
+        .leaflet-control-attribution a { color: #66584a; }
+
+        /* Le texte des bulles, dans la police de Toong */
+        .leaflet-popup-content { font-family: "Segoe UI"; font-size: 13px; line-height: 1.5; }
+    </style>
+</head>
+<body>
+
+<!-- Le filtre « chaud » : il redonne aux images de la carte les couleurs de Dalila (crème et brun).
+     Il est invisible lui-même (0 pixel) : il sert seulement à la règle .leaflet-tile-pane ci-dessus.
+     Il travaille en deux étapes sur chaque pixel des images : -->
+<svg width="0" height="0" style="position: absolute">
+    <filter id="chaud" color-interpolation-filters="sRGB">
+        <!-- Étape 1 : la carte passe en niveaux de gris.
+             Chaque ligne calcule une couleur (rouge, vert, bleu, transparence) à partir de l'ancienne :
+             0.2126 x rouge + 0.7152 x vert + 0.0722 x bleu, c'est la luminosité que perçoit l'œil. -->
+        <feColorMatrix type="matrix"
+            values="0.2126 0.7152 0.0722 0 0
+                    0.2126 0.7152 0.0722 0 0
+                    0.2126 0.7152 0.0722 0 0
+                    0      0      0      1 0"/>
+        <!-- Étape 2 : chaque gris est remplacé par une teinte chaude.
+             Les 4 valeurs de chaque table donnent la couleur du noir, des gris foncé et clair, puis du blanc :
+             le noir devient un brun foncé, le blanc devient le crème de Dalila (249, 241, 226). -->
+        <feComponentTransfer>
+            <feFuncR type="table" tableValues="0.20 0.42 0.72 0.975"/>
+            <feFuncG type="table" tableValues="0.18 0.38 0.66 0.945"/>
+            <feFuncB type="table" tableValues="0.15 0.31 0.55 0.885"/>
+        </feComponentTransfer>
+    </filter>
+</svg>
+
+<!-- La zone vide dans laquelle Leaflet va dessiner la carte -->
+<div id="carte"></div>
+
+<script>
+    // Le navigateur de JavaFX affiche mal les effets en 3D : on demande à Leaflet de rester en 2D.
+    // Cette ligne doit être lue AVANT le code de Leaflet, c'est pourquoi elle est placée ici.
+    window.L_DISABLE_3D = true;
+</script>
+
+<!-- Le code de Leaflet, téléchargé depuis internet -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+    // On crée la carte dans la zone « carte ».
+    // Les animations (zoom, fondu) sont coupées : le navigateur de JavaFX les affiche mal.
+    // setView([latitude, longitude], zoom) centre la carte sur Carthage et Sidi Bou Saïd, au zoom 14.
+    var carte = L.map('carte', {
+        zoomAnimation: false,
+        fadeAnimation: false,
+        markerZoomAnimation: false
+    }).setView([36.858, 10.335], 14);
+
+    // Le fond de carte : de petites images carrées (les « tuiles ») envoyées par OpenStreetMap France.
+    // Dans l'adresse : {z} est le zoom, {x} et {y} la position de la tuile, {s} un des serveurs a, b ou c.
+    L.tileLayer('https://{s}.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png', {
+        subdomains: 'abc',                                 // les trois serveurs à utiliser
+        maxZoom: 18,                                       // on ne peut pas zoomer plus que 18
+        attribution: '&copy; contributeurs OpenStreetMap'  // la mention obligatoire des auteurs de la carte
+    }).addTo(carte);
+
+    // Un groupe qui réunit tous les ronds des poubelles : il permet ensuite de cadrer la carte sur eux.
+    var groupe = L.featureGroup().addTo(carte);
+
+    // Ajoute une poubelle sur la carte.
+    // Cette fonction n'est jamais appelée dans cette page : c'est Java (SectionCarte.java) qui l'appelle,
+    // une fois pour chaque poubelle.
+    //   latitude, longitude : la position de la poubelle
+    //   couleur             : la couleur du rond, ex. "#2f6fa3" pour une poubelle bleue
+    //   utilisable          : true ou false ; une poubelle pleine ou hors service est dessinée pâle
+    //   texte               : le contenu de la bulle qui s'ouvre quand on clique sur le rond
+    function ajouterPoubelle(latitude, longitude, couleur, utilisable, texte) {
+        var opacite = 1;          // le rond est bien coloré...
+        if (!utilisable) {
+            opacite = 0.5;        // ...ou pâle si on ne peut pas y jeter ses déchets
+        }
+        L.circleMarker([latitude, longitude], {   // un rond posé à cette position
+            radius: 9,            // 9 pixels de rayon
+            color: 'white',       // une bordure blanche...
+            weight: 2,            // ...de 2 pixels
+            fillColor: couleur,   // l'intérieur, de la couleur de la poubelle
+            fillOpacity: opacite  // plus ou moins transparent
+        }).bindPopup(texte)       // la bulle attachée au rond, ouverte au clic
+          .addTo(groupe);         // on pose le rond sur la carte, dans le groupe des poubelles
+    }
+
+    // Déplace et zoome la carte pour que toutes les poubelles soient visibles.
+    // Appelée par Java, une seule fois, après avoir ajouté toutes les poubelles.
+    function toutMontrer() {
+        if (groupe.getLayers().length > 0) {   // seulement s'il y a au moins une poubelle
+            // getBounds() : le plus petit rectangle qui contient tous les ronds ;
+            // padding : une marge de 40 pixels pour que les ronds ne touchent pas le bord
+            carte.fitBounds(groupe.getBounds(), { padding: [40, 40] });
+        }
+    }
+</script>
+</body>
+</html>
