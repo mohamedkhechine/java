@@ -6,7 +6,6 @@
             "name": "Toong",
             "request": "launch",
             "mainClass": "ecrans.Lanceur",
-            "projectName": "toong",
             "cwd": "${workspaceFolder}"
         }
     ]
